@@ -210,7 +210,7 @@ agent = AnthropicAgent(allow_calls=True, max_calls=60, log_path="api_calls.jsonl
 result = pp.certify(table, agent, log="replies.jsonl")
 ```
 
-- **Credentials:** set `ANTHROPIC_API_KEY`. Install the client with `pip install ".[anthropic]"`.
+- **Credentials:** set `ANTHROPIC_API_KEY`. Install the client with `pip install "pressure-points[anthropic]"`.
 - **It makes no call unless `allow_calls=True`,** and never more than `max_calls`. Every call is billed to you. The
   log records each call's request id, tokens and an estimated cost.
 - **A refusal counts as an invalid reply,** and the session goes on.

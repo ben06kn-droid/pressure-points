@@ -3,6 +3,7 @@
 # - Ubuntu 24.04: first checks that the default (user namespaces blocked) fails loudly with the three options, then
 #   allows user namespaces (option 2 of SandboxUnavailable's message) and runs everything.
 # - A container: checks the loud failure, then runs the quickstart with --in-process (option 3).
+# - A plain install: the built wheel with no extras, in a fresh environment (scripts/install_check.py).
 name: tests
 on:
   push:
@@ -48,6 +49,22 @@ jobs:
         run: python -m pytest -q -rfs
       - name: quickstart (sandboxed part included)
         run: python examples/quickstart.py
+
+  plain-install:
+    # The built wheel, installed with no extras into a fresh environment: imports and every public function once.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest]
+        python: ["3.11", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: build, install with no extras, use every public function
+        run: python scripts/install_check.py
 
   container:
     runs-on: ubuntu-22.04

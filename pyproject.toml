@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pressure-points"
-version = "0.1.0"
+version = "0.1.1"
 description = "An exact test of whether an AI analysis agent found a real difference in a paired comparison"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "Ben Knaster" }]
 requires-python = ">=3.11"
-dependencies = ["numpy>=1.24"]
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
 classifiers = ["Programming Language :: Python :: 3", "Operating System :: MacOS", "Operating System :: POSIX :: Linux",
                "Intended Audience :: Science/Research", "Topic :: Scientific/Engineering"]
 
@@ -22,8 +22,8 @@ Changelog = "https://github.com/ben06kn-droid/pressure-points/blob/main/CHANGELO
 
 [project.optional-dependencies]
 anthropic = ["anthropic>=0.80"]
-example = ["pandas>=2.0", "pyarrow>=14", "scipy>=1.10"]
-test = ["pytest>=7", "scipy>=1.10"]
+example = ["pandas>=2.0", "pyarrow>=14"]
+test = ["pytest>=7"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -52,12 +52,18 @@ running the agent again ([What it costs](#what-it-costs)).
 ## Install and quickstart (no model calls)
 
 ```
+pip install pressure-points             # numpy and scipy; "pressure-points[anthropic]" adds the Claude client
+```
+
+To run the examples and the checks, clone the repository:
+
+```
 git clone https://github.com/ben06kn-droid/pressure-points.git && cd pressure-points
 python3 -m venv .venv && source .venv/bin/activate
-pip install ".[example,test]"           # numpy, scipy; pandas and pyarrow for the examples; pytest for the checks
+pip install ".[example,test]"           # adds pandas and pyarrow for the examples, pytest for the checks
 python examples/quickstart.py           # about 30 seconds: 100 null comparisons and 10 changed ones
 python examples/quickstart_search.py    # a few seconds: the same for a scripted hill-climber
-python scripts/checks.py                # the checks, and the docs' figures against them (about 5 minutes)
+python scripts/checks.py                # the checks, and the docs' figures against them (about 6 minutes)
 ```
 
 Linux and macOS, Python 3.11 or later; on Windows, use WSL. The agent's programs run in the operating system's
@@ -246,4 +252,4 @@ one-day signals work today; the mode in which the agent writes its own signal co
 ## Licence and citation
 
 Apache License 2.0 ([LICENSE](https://github.com/ben06kn-droid/pressure-points/blob/main/LICENSE), [NOTICE](https://github.com/ben06kn-droid/pressure-points/blob/main/NOTICE)). There is no paper about this package: to cite it, cite
-the tagged release, `Pressure Points v0.1.0` ([CITATION.cff](https://github.com/ben06kn-droid/pressure-points/blob/main/CITATION.cff)). Changes are in [CHANGELOG.md](https://github.com/ben06kn-droid/pressure-points/blob/main/CHANGELOG.md).
+the tagged release, `Pressure Points v0.1.1` ([CITATION.cff](https://github.com/ben06kn-droid/pressure-points/blob/main/CITATION.cff)). Changes are in [CHANGELOG.md](https://github.com/ben06kn-droid/pressure-points/blob/main/CHANGELOG.md).

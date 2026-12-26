@@ -1,17 +1,18 @@
 """Rerun the checks, print their results as a table, and confirm that every figure the docs quote from them is still
 the figure the code gives (no model calls).
 
-    python scripts/checks.py            # from a clone, after pip install ".[example,test]" (about 5 minutes)
+    python scripts/checks.py            # from a clone, after pip install ".[example,test]" (about 6 minutes)
     python scripts/checks.py --full     # also C3 and the counter-example at 100 tables a setting (about 5 more)
     python scripts/checks.py --cost     # also the cost table's scripted rows (about 15 more)
 
-Each check prints one line with its result and its rule; a check fails the run if its rule fails. The checks are
-the suite's tests (tests/), the two quickstarts and, when examples/liveclawbench/data/v0.2.1.parquet is present, the
-LiveClawBench example. Then every figure the README and docs/ quote from these runs is looked up in the text: a
-figure that no longer matches is printed as STALE and fails the run, so the docs cannot drift from the code. Figures
-from long or external runs (the 10,000-run reads, the audits, the Claude sessions, reviewers' simulations, the
-research harness) are not rerun here; the docs say where each comes from. A figure that a mode should produce but
-does not (a changed output format, a script that fails) is printed as MISSING and also fails the run.
+Each check prints one line with its result and its rule; a check fails the run if its rule fails. The checks are the
+suite's tests (tests/), a plain install of the built wheel (scripts/install_check.py), the two quickstarts and, when
+examples/liveclawbench/data/v0.2.1.parquet is present, the LiveClawBench example. Then every figure the README and
+docs/ quote from these runs is looked up in the text: a figure that no longer matches is printed as STALE and fails
+the run, so the docs cannot drift from the code. Figures from long or external runs (the 10,000-run reads, the
+audits, the Claude sessions, reviewers' simulations, the research harness) are not rerun here; the docs say where
+each comes from. A figure that a mode should produce but does not (a changed output format, a script that fails) is
+printed as MISSING and also fails the run.
 """
 import re
 import subprocess
@@ -275,6 +276,13 @@ def main():
         if m:
             name, rest = m.groups()
             rows.append((name, NAMES.get(name, ""), rest))
+    inst = sh([sys.executable, str(ROOT / "scripts" / "install_check.py")], check=False)
+    ok = inst.returncode == 0
+    rows.append(("install", "the built wheel, installed with no extras into a fresh environment",
+                 ("imports and runs every public function" if ok else "FAILED") + " (rule: no error)"))
+    if not ok:
+        FAILED.append("scripts/install_check.py:\n      " + "\n      ".join((inst.stdout + inst.stderr).strip()
+                                                                         .splitlines()[-12:]))
     w = max((len(n) for n, _, _ in rows), default=5)
     print(f"{'check':<{w}}  what it tests / result")
     for name, what, rest in rows:

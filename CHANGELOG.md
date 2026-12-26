@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.1 (2026-12-26)
+
+- scipy is now a core dependency. `pp.plan` and `pp.fixed_list` need it, and `import pressure_points` failed without
+  it, because it was listed only in the `example` and `test` extras. 0.1.0 was tagged on GitHub but never published
+  to PyPI, because a plain install of it could not be imported.
+- `scripts/install_check.py` builds the wheel, installs it with no extras into a fresh environment and calls every
+  public function once. It runs in the test workflow as its own job and in `scripts/checks.py`.
+- The README installs the package with `pip install pressure-points`; cloning the repository is for the examples and
+  the checks.
+
 ## 0.1.0 (2026-12-26)
 
 First release.

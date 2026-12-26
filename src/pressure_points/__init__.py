@@ -25,6 +25,6 @@ from .plan import Plan, plan
 from .sandbox import SandboxUnavailable
 from .store import ReplayDiverged
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = ["Agent", "Comparison", "Config", "Plan", "ReplayDiverged", "Result", "SYSTEM_PROMPT", "SandboxUnavailable", "Search", "Table",
            "certify", "compare", "fixed_list", "plan", "reduce_reply", "tstat", "__version__"]
