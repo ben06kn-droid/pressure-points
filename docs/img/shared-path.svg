@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="title">The shared path and a twin that strays</title>
+  <desc id="desc">The real session and its twins follow one shared path of agent replies and looks, each reply asked once. One twin's number clears its bar by luck at the second look; from there it leaves the shared path and its replies are new agent calls.</desc>
+  <rect width="760" height="270" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+
+  <!-- shared path -->
+  <line x1="60" y1="95" x2="700" y2="95" stroke="#3b6fb6" stroke-width="10" stroke-linecap="round"/>
+  <text x="60" y="38" font-size="15" font-weight="600" fill="#1f2328">Shared path: each reply is asked once and reused</text>
+  <text x="60" y="58" font-size="13" fill="#57606a">by the real session and every twin that sees the same text (their numbers stay at the shown median)</text>
+
+  <g font-size="12" fill="#1f2328" text-anchor="middle">
+    <circle cx="80" cy="95" r="15" fill="#ffffff" stroke="#3b6fb6" stroke-width="3"/>
+    <text x="80" y="135">task line</text>
+    <circle cx="210" cy="95" r="15" fill="#ffffff" stroke="#3b6fb6" stroke-width="3"/>
+    <text x="210" y="135">reply 1</text>
+    <circle cx="340" cy="95" r="15" fill="#ffffff" stroke="#3b6fb6" stroke-width="3"/>
+    <text x="340" y="135">look 1</text>
+    <circle cx="470" cy="95" r="15" fill="#ffffff" stroke="#3b6fb6" stroke-width="3"/>
+    <text x="470" y="135">look 2</text>
+    <circle cx="600" cy="95" r="15" fill="#ffffff" stroke="#3b6fb6" stroke-width="3"/>
+    <text x="600" y="135">freeze</text>
+    <text x="700" y="72" font-size="12" fill="#57606a" text-anchor="end">real session + 18 twins</text>
+  </g>
+
+  <!-- the twin that strays -->
+  <path d="M483 104 C 525 145, 520 200, 565 200 L 690 200" fill="none" stroke="#c4521c" stroke-width="4" stroke-dasharray="9 6" stroke-linecap="round"/>
+  <circle cx="590" cy="200" r="11" fill="#ffffff" stroke="#c4521c" stroke-width="3"/>
+  <circle cx="680" cy="200" r="11" fill="#ffffff" stroke="#c4521c" stroke-width="3"/>
+  <g font-size="12" fill="#1f2328" text-anchor="middle">
+    <text x="590" y="230">new reply</text>
+    <text x="680" y="230">freeze</text>
+  </g>
+  <text x="60" y="190" font-size="13" font-weight="600" fill="#c4521c">One twin strays</text>
+  <text x="60" y="210" font-size="12" fill="#1f2328">At look 2 one of its numbers clears its bar by luck, so its next</text>
+  <text x="60" y="226" font-size="12" fill="#1f2328">line of text differs: from there its replies are new agent calls.</text>
+  <text x="60" y="250" font-size="12" fill="#57606a">Cost of the check ≈ the shared path + the stray parts, not 20 full sessions.</text>
+</svg>

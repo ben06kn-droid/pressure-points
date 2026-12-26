@@ -1,0 +1,72 @@
+# The suite on Linux and macOS.
+# - Ubuntu 22.04 and macOS: the sandbox works as installed.
+# - Ubuntu 24.04: first checks that the default (user namespaces blocked) fails loudly with the three options, then
+#   allows user namespaces (option 2 of SandboxUnavailable's message) and runs everything.
+# - A container: checks the loud failure, then runs the quickstart with --in-process (option 3).
+name: tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04, macos-latest]
+        python: ["3.11", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: bubblewrap (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y bubblewrap && bwrap --version
+      - name: install
+        run: python -m pip install ".[example,test]"
+      - name: the default on Ubuntu 24.04 fails loudly
+        if: matrix.os == 'ubuntu-24.04'
+        run: |
+          python - <<'PY'
+          from pressure_points import sandbox as S
+          try:
+              S.Sandboxed()
+          except S.SandboxUnavailable as e:
+              msg = str(e); print(msg)
+              assert "Do one of these" in msg and "unsafe_in_process=True" in msg
+          else:
+              print("the sandbox started under the default settings")
+          PY
+      - name: allow unprivileged user namespaces (Ubuntu 24.04, option 2)
+        if: matrix.os == 'ubuntu-24.04'
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: suite
+        run: python -m pytest -q -rfs
+      - name: quickstart (sandboxed part included)
+        run: python examples/quickstart.py
+
+  container:
+    runs-on: ubuntu-22.04
+    container: python:3.12-slim
+    steps:
+      - uses: actions/checkout@v4
+      - name: install
+        run: python -m pip install ".[example,test]"
+      - name: no sandbox in a container fails loudly, and says so
+        run: |
+          python - <<'PY'
+          from pressure_points import sandbox as S
+          try:
+              S.Sandboxed()
+          except S.SandboxUnavailable as e:
+              msg = str(e); print(msg)
+              assert "Do one of these" in msg and "unsafe_in_process=True" in msg
+          else:
+              raise SystemExit("unexpected: a sandbox started inside the container")
+          PY
+      - name: quickstart in process (option 3)
+        run: python examples/quickstart.py --in-process

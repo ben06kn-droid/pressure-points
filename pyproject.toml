@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pressure-points"
+version = "0.1.0"
+description = "An exact test of whether an AI analysis agent found a real difference in a paired comparison"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Ben Knaster" }]
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24"]
+classifiers = ["Programming Language :: Python :: 3", "Operating System :: MacOS", "Operating System :: POSIX :: Linux",
+               "Intended Audience :: Science/Research", "Topic :: Scientific/Engineering"]
+
+[project.urls]
+Homepage = "https://github.com/ben06kn-droid/pressure-points"
+Documentation = "https://github.com/ben06kn-droid/pressure-points/blob/main/docs/theory.md"
+Changelog = "https://github.com/ben06kn-droid/pressure-points/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.80"]
+example = ["pandas>=2.0", "pyarrow>=14", "scipy>=1.10"]
+test = ["pytest>=7", "scipy>=1.10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pressure_points = ["prompts/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: the full-size checks (minutes)", "audit: the adversarial audit's attacks (hours; tests/test_audit.py)"]
+addopts = "-m 'not slow and not audit'"
